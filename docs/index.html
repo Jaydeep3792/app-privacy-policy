@@ -113,6 +113,33 @@
         }
         a { color: var(--primary); text-decoration: none; font-weight: 600; }
         a:hover { text-decoration: underline; }
+        .screenshot-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+            gap: 16px;
+            margin: 16px 0 24px 0;
+        }
+        .screenshot-card {
+            background: #F8FAFC;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 10px;
+            text-align: center;
+        }
+        .screenshot-card img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            border: 1px solid #CBD5E1;
+            display: block;
+            margin-bottom: 8px;
+        }
+        .screenshot-card span {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-main);
+        }
     </style>
 </head>
 <body>
@@ -134,15 +161,43 @@
         </div>
 
         <h2>1. Overview and Core Features</h2>
-        <p><strong>JUtility Studio</strong> ("the App"), developed by <strong>Jaydeep Shrirang Sannake</strong>, is a client-side Android personal productivity and financial utility suite comprising seven everyday tools:</p>
+        <p><strong>JUtility Studio</strong> ("the App"), developed by <strong>Jaydeep Shrirang Sannake</strong>, is a client-side Android personal productivity and financial utility suite comprising six everyday tools:</p>
         <ul>
             <li><strong>Document &amp; Receipt Scanner:</strong> Scan receipts and documents with CameraX or import via Android Photo Picker, apply corner cropping, 90&deg; rotation, Crisp Doc/Grayscale filters, and export single or multi-page A4/Fit PDFs locally.</li>
             <li><strong>In-Device File Compressor:</strong> 100% offline compression for JPG, PNG, and PDF files with configurable presets saved directly to your device's Downloads directory.</li>
             <li><strong>File Converter (JPG &rlarr; PDF):</strong> 100% offline conversion of JPG/JPEG images into A4 or Fit-Image PDF documents and extraction of PDF pages into high-resolution JPG images.</li>
-            <li><strong>Youtube Video &amp; Insta Video Downloaders:</strong> Client-side personal media utilities that download publicly accessible video streams once into your local <code>Downloads</code> folder with direct playback and file-open actions.</li>
+            <li><strong>Insta Video Downloader:</strong> Client-side personal media utility that downloads publicly accessible Reels and video streams once into your local <code>Downloads</code> folder with direct playback and file-open actions.</li>
             <li><strong>Loan EMI Calculator:</strong> Reducing balance EMI computation, principal-vs-interest breakdown charts, full repayment schedules, and downloadable PDF statements.</li>
             <li><strong>Salary &amp; Tax Planner:</strong> Indian Salary &amp; Income Tax estimation comparing Old vs. New Tax Regimes (including 80C, 80D, NPS, and HRA exemptions) with itemized PDF report generation.</li>
         </ul>
+
+        <h2>App Images &amp; Screenshots</h2>
+        <div class="screenshot-grid">
+            <div class="screenshot-card">
+                <img src="screenshots/01_scanner.jpeg" alt="Scanner Tab Screenshot" loading="lazy" />
+                <span>1. Scanner</span>
+            </div>
+            <div class="screenshot-card">
+                <img src="screenshots/02_file_compressor.jpeg" alt="File Compressor Tab Screenshot" loading="lazy" />
+                <span>2. File Compressor</span>
+            </div>
+            <div class="screenshot-card">
+                <img src="screenshots/03_file_converter.jpeg" alt="File Converter Tab Screenshot" loading="lazy" />
+                <span>3. File Converter</span>
+            </div>
+            <div class="screenshot-card">
+                <img src="screenshots/04_insta_video.jpeg" alt="Insta Video Tab Screenshot" loading="lazy" />
+                <span>4. Insta Video</span>
+            </div>
+            <div class="screenshot-card">
+                <img src="screenshots/05_emi_calculator.jpeg" alt="EMI Calculator Tab Screenshot" loading="lazy" />
+                <span>5. EMI Calculator</span>
+            </div>
+            <div class="screenshot-card">
+                <img src="screenshots/06_salary_and_tax.jpeg" alt="Salary and Tax Tab Screenshot" loading="lazy" />
+                <span>6. Salary &amp; Tax</span>
+            </div>
+        </div>
 
         <h2>2. Data Collection and On-Device Processing</h2>
         <ul>
@@ -154,7 +209,7 @@
         <h2>3. Permissions Used</h2>
         <ul>
             <li><strong><code>CAMERA</code> (Optional):</strong> Used strictly when you tap to capture documents inside the Scanner tab; camera frames are processed only locally on your device.</li>
-            <li><strong><code>INTERNET</code> &amp; <code>ACCESS_NETWORK_STATE</code>:</strong> Used strictly to resolve and download user-requested media streams in the Youtube Video and Insta Video tools and check connectivity.</li>
+            <li><strong><code>INTERNET</code> &amp; <code>ACCESS_NETWORK_STATE</code>:</strong> Used strictly to resolve and download user-requested media streams in the Insta Video tool and check connectivity.</li>
             <li><strong>Zero-Permission Photo Picker &amp; Scoped Storage:</strong> Image and PDF selection uses Android's system Photo Picker and Document Picker without requesting broad media/storage read permissions, and saved outputs are written safely to your <code>Downloads</code> directory.</li>
         </ul>
 
@@ -165,15 +220,16 @@
         <h2 class="csae-header" id="csae-standards">4. Standards Against Child Sexual Abuse and Exploitation (CSAE)</h2>
         <p>In compliance with Google Play Developer Program Policies, child protection laws, and human rights frameworks, we enforce the following strict standards (also detailed in <a href="csae-standards.html">csae-standards.html</a>):</p>
         <ul>
-            <li><strong>Strict Prohibition:</strong> Users may not use any feature of JUtility Studio (including the Scanner, File Compressor, File Converter, Youtube/Insta Video Downloaders, or PDF export tools) to create, capture, convert, compress, download, store, process, or distribute any form of CSAM or CSAE.</li>
+            <li><strong>Strict Prohibition:</strong> Users may not use any feature of JUtility Studio (including the Scanner, File Compressor, File Converter, Insta Video Downloader, or PDF export tools) to create, capture, convert, compress, download, store, process, or distribute any form of CSAM or CSAE.</li>
             <li><strong>Safety-by-Design Architecture:</strong> JUtility Studio operates purely on-device and does not host user accounts, public profiles, user-to-user messaging, chat forums, or public file-sharing servers.</li>
             <li><strong>No Facilitation:</strong> Using any tool within the app to promote, encourage, or facilitate predatory behavior, grooming, or child exploitation is strictly prohibited and illegal.</li>
             <li><strong>Reporting to Authorities:</strong> We actively cooperate with child safety organizations and law enforcement. Any credible report of CSAM or child endangerment is immediately reported to the <strong>National Center for Missing &amp; Exploited Children (NCMEC)</strong> and relevant international law enforcement agencies.</li>
         </ul>
 
-        <h2>5. Reporting Violations &amp; Safety Contact</h2>
-        <p>If you suspect or discover any violation of these safety standards or child endangerment connected to our software, please report it immediately:</p>
+        <h2>5. In-App Reporting &amp; Safety Contact</h2>
+        <p>If you suspect or discover any violation of these safety standards or child endangerment connected to <strong>JUtility Studio</strong>, you can report it directly inside the app without leaving it or contact our Safety Officer:</p>
         <ul>
+            <li><strong>In-App Feedback &amp; Safety Mechanism:</strong> Tap the <strong>Feedback</strong> button in the top bar (or the <strong>In-App Feedback &amp; Child Safety Reporting</strong> card at the bottom of any tab inside JUtility Studio), select <strong>Safety / CSAE Report</strong>, enter details, and submit directly in-app for an instant reference ID.</li>
             <li><strong>Safety &amp; Compliance Officer:</strong> Jaydeep Shrirang Sannake</li>
             <li><strong>Email:</strong> <a href="mailto:Jaydeep.Sannake@gmail.com?subject=[URGENT]%20Safety%20Report%20-%20JUtility%20Studio">Jaydeep.Sannake@gmail.com</a></li>
             <li><strong>National Center for Missing &amp; Exploited Children (NCMEC):</strong> Report directly at <a href="https://report.cybertip.org/" target="_blank" rel="noopener noreferrer">report.cybertip.org</a> or call 1-800-843-5678.</li>
